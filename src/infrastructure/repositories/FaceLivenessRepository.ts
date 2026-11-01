@@ -39,4 +39,15 @@ export class FaceLivenessRepository {
       [status, confidence, sessionId, userId],
     );
   }
+
+  async hasSucceededVerification(userId: UserId): Promise<boolean> {
+    const result = await pool.query<{ exists: boolean }>(
+      `SELECT EXISTS (
+         SELECT 1 FROM face_liveness_verifications
+         WHERE user_id = $1 AND status = 'SUCCEEDED'
+       ) AS exists`,
+      [userId],
+    );
+    return result.rows[0]?.exists === true;
+  }
 }

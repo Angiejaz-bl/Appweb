@@ -47,4 +47,6 @@ export type PublicUser = Pick<
   User,
   | "id" | "nombre" | "apellido" | "usuario" | "correo" | "rol" | "foto"
   | "telefono" | "fechaNacimiento" | "genero" | "estado" | "ultimoAcceso"
->;
+> & {
+  rostroVinculado?: boolean;
+};
