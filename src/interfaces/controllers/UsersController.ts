@@ -1,11 +1,11 @@
 import { Request, Response } from "express";
-import { RegisterUserUseCase } from "../../application/use-cases/RegisterUserUseCase";
-import { GetUsersUseCase } from "../../application/use-cases/GetUsersUseCase";
-import { UpdateUserUseCase } from "../../application/use-cases/UpdateUserUseCase";
-import { RegisterRequestDTO } from "../dtos/RegisterRequestDTO";
-import { UpdateUserRequestDTO } from "../dtos/UpdateUserRequestDTO";
-import { errorResponse } from "../responses/ApiResponse";
-import { parseUserId } from "../../domain/entities/User";
+import { RegisterUserUseCase } from "../../application/use-cases/RegisterUserUseCase.js";
+import { GetUsersUseCase } from "../../application/use-cases/GetUsersUseCase.js";
+import { UpdateUserUseCase } from "../../application/use-cases/UpdateUserUseCase.js";
+import { RegisterRequestDTO } from "../dtos/RegisterRequestDTO.js";
+import { UpdateUserRequestDTO } from "../dtos/UpdateUserRequestDTO.js";
+import { errorResponse } from "../responses/ApiResponse.js";
+import { parseUserId } from "../../domain/entities/User.js";
 
 export class UsersController {
   async listar(_req: Request, res: Response) {

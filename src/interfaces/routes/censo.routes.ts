@@ -1,8 +1,8 @@
 
 import { Router } from "express";
-import { CensoController } from "../controllers/CensoController";
-import { authenticateToken } from "../middlewares/auth.middleware";
-import { authorizeRole } from "../middlewares/authorizeRole";
+import { CensoController } from "../controllers/CensoController.js";
+import { authenticateToken } from "../middlewares/auth.middleware.js";
+import { authorizeRole } from "../middlewares/authorizeRole.js";
 
 const router = Router();
 const controller = new CensoController();

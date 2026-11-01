@@ -1,8 +1,8 @@
-import { UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { AuthService } from "../../domain/Services/AuthService";
-import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse";
-import { PublicUser } from "../../domain/entities/User";
-import { LoginRequestDTO } from "../../interfaces/dtos/LoginRequestDTO";
+import { UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { AuthService } from "../../domain/Services/AuthService.js";
+import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse.js";
+import { PublicUser } from "../../domain/entities/User.js";
+import { LoginRequestDTO } from "../../interfaces/dtos/LoginRequestDTO.js";
 
 export class LoginUserUseCase {
   constructor(

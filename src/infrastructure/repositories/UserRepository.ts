@@ -1,4 +1,4 @@
-import { pool } from "../database/connection";
+import { pool } from "../database/connection.js";
 import {
   CreateUserInput,
   PublicUser,
@@ -6,7 +6,7 @@ import {
   UserId,
   UserRole,
   UserStatus,
-} from "../../domain/entities/User";
+} from "../../domain/entities/User.js";
 
 export class LastActiveAdministratorError extends Error {
   constructor() {

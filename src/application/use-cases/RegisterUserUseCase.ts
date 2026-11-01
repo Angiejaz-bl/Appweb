@@ -1,8 +1,8 @@
-import { AuthService } from "../../domain/Services/AuthService";
-import { CreateUserInput, PublicUser, UserRole } from "../../domain/entities/User";
-import { UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { RegisterRequestDTO } from "../../interfaces/dtos/RegisterRequestDTO";
-import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse";
+import { AuthService } from "../../domain/Services/AuthService.js";
+import { CreateUserInput, PublicUser, UserRole } from "../../domain/entities/User.js";
+import { UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { RegisterRequestDTO } from "../../interfaces/dtos/RegisterRequestDTO.js";
+import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse.js";
 
 export class RegisterUserUseCase {
   constructor(

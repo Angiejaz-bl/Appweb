@@ -1,8 +1,8 @@
 
 import { Request, Response } from "express";
-import { CreateCensoUseCase } from "../../application/use-cases/CreateCensoUseCase";
-import { GetCensosUseCase } from "../../application/use-cases/GetCensosUseCase";
-import { errorResponse } from "../responses/ApiResponse";
+import { CreateCensoUseCase } from "../../application/use-cases/CreateCensoUseCase.js";
+import { GetCensosUseCase } from "../../application/use-cases/GetCensosUseCase.js";
+import { errorResponse } from "../responses/ApiResponse.js";
 
 export class CensoController {
   async crear(req: Request, res: Response) {

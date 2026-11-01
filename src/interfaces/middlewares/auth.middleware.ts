@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from "express";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { config } from "../../infrastructure/config/config";
-import { parseUserId, UserRole } from "../../domain/entities/User";
-import { UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { errorResponse } from "../responses/ApiResponse";
+import { config } from "../../infrastructure/config/config.js";
+import { parseUserId, UserRole } from "../../domain/entities/User.js";
+import { UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { errorResponse } from "../responses/ApiResponse.js";
 
 export interface TokenPayload extends JwtPayload {
   id: string;

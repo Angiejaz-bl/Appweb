@@ -1,5 +1,5 @@
 
-import { CensoRepository } from "../../infrastructure/repositories/CensoRepository";
+import { CensoRepository } from "../../infrastructure/repositories/CensoRepository.js";
 
 export class GetCensosUseCase {
   private readonly censoRepository = new CensoRepository();

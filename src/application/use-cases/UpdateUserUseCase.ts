@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
-import { LastActiveAdministratorError, UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { PublicUser, UserRole, UserStatus } from "../../domain/entities/User";
-import { UpdateUserRequestDTO } from "../../interfaces/dtos/UpdateUserRequestDTO";
-import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse";
+import { LastActiveAdministratorError, UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { PublicUser, UserRole, UserStatus } from "../../domain/entities/User.js";
+import { UpdateUserRequestDTO } from "../../interfaces/dtos/UpdateUserRequestDTO.js";
+import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse.js";
 
 export class UpdateUserUseCase {
   constructor(private readonly userRepo = new UserRepository()) {}

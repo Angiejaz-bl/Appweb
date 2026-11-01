@@ -1,6 +1,6 @@
-import { UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { UserId } from "../../domain/entities/User";
-import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse";
+import { UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { UserId } from "../../domain/entities/User.js";
+import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse.js";
 
 export class ProfilePhotoUseCase {
   private userRepo = new UserRepository();

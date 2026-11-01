@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { UserRole } from "../../domain/entities/User";
-import { errorResponse } from "../responses/ApiResponse";
+import { UserRole } from "../../domain/entities/User.js";
+import { errorResponse } from "../responses/ApiResponse.js";
 
 export const authorizeRole = (...rolesPermitidos: UserRole[]) => {
   return (req: Request, res: Response, next: NextFunction) => {

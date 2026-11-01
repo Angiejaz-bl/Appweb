@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { config } from "../../infrastructure/config/config";
-import { PublicUser, User } from "../entities/User";
+import { config } from "../../infrastructure/config/config.js";
+import { PublicUser, User } from "../entities/User.js";
 
 export class AuthService {
   async hashPassword(password: string): Promise<string> {

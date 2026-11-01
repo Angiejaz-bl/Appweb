@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { AuthController } from "../controllers/AuthController";
-import { authenticateToken } from "../middlewares/auth.middleware";
-import { authorizeRole } from "../middlewares/authorizeRole";
-import { profilePhotoUpload } from "../middlewares/profilePhoto.middleware";
+import { AuthController } from "../controllers/AuthController.js";
+import { authenticateToken } from "../middlewares/auth.middleware.js";
+import { authorizeRole } from "../middlewares/authorizeRole.js";
+import { profilePhotoUpload } from "../middlewares/profilePhoto.middleware.js";
 
 const router = Router();
 const controller = new AuthController();

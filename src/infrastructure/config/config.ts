@@ -16,5 +16,10 @@ export const config = {
   jwt: {
     secret: process.env.JWT_SECRET!,
     expires: process.env.JWT_EXPIRES as SignOptions["expiresIn"]
+  },
+  faceLiveness: {
+    createUrl: process.env.FACE_LIVENESS_CREATE_URL,
+    resultsUrl: process.env.FACE_LIVENESS_RESULTS_URL,
+    region: process.env.AWS_REGION ?? "us-east-1"
   }
 };

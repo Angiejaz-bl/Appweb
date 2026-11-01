@@ -1,6 +1,6 @@
 
-import { pool } from "../database/connection";
-import { UserId } from "../../domain/entities/User";
+import { pool } from "../database/connection.js";
+import { UserId } from "../../domain/entities/User.js";
 
 export interface Censo {
   id: number;
@@ -8,10 +8,11 @@ export interface Censo {
   apellido: string;
   total_miembros: number;
   cantidad_televisiones: number;
-  latitud: number;
-  longitud: number;
+  latitud: number | null;
+  longitud: number | null;
   creado_por: UserId;
   fecha_registro: Date;
+  origen_registro: "MANUAL" | "MASIVO" | null;
 }
 
 export interface CrearCensoInput {
@@ -39,7 +40,7 @@ export class CensoRepository {
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING id, nombre, apellido, total_miembros,
                 cantidad_televisiones, latitud, longitud,
-                creado_por::text AS creado_por, fecha_registro`,
+                creado_por::text AS creado_por, fecha_registro, origen_registro`,
       [
         input.nombre,
         input.apellido,
@@ -58,7 +59,7 @@ export class CensoRepository {
     const resultado = await pool.query<Censo>(
       `SELECT id, nombre, apellido, total_miembros,
               cantidad_televisiones, latitud, longitud,
-              creado_por::text AS creado_por, fecha_registro
+              creado_por::text AS creado_por, fecha_registro, origen_registro
        FROM censos
        ORDER BY id DESC`,
     );

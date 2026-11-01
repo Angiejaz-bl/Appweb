@@ -1,11 +1,11 @@
 import { Request, Response } from "express";
-import { GetProfileUseCase } from "../../application/use-cases/GetProfileUseCase";
-import { LoginUserUseCase } from "../../application/use-cases/LoginUserUseCase";
-import { RegisterUserUseCase } from "../../application/use-cases/RegisterUserUseCase";
-import { ProfilePhotoUseCase } from "../../application/use-cases/ProfilePhotoUseCase";
-import { LoginRequestDTO } from "../dtos/LoginRequestDTO";
-import { RegisterRequestDTO } from "../dtos/RegisterRequestDTO";
-import { errorResponse } from "../responses/ApiResponse";
+import { GetProfileUseCase } from "../../application/use-cases/GetProfileUseCase.js";
+import { LoginUserUseCase } from "../../application/use-cases/LoginUserUseCase.js";
+import { RegisterUserUseCase } from "../../application/use-cases/RegisterUserUseCase.js";
+import { ProfilePhotoUseCase } from "../../application/use-cases/ProfilePhotoUseCase.js";
+import { LoginRequestDTO } from "../dtos/LoginRequestDTO.js";
+import { RegisterRequestDTO } from "../dtos/RegisterRequestDTO.js";
+import { errorResponse } from "../responses/ApiResponse.js";
 
 export class AuthController {
   async login(req: Request, res: Response) {

@@ -1,6 +1,6 @@
-import { PublicUser, UserId } from "../../domain/entities/User";
-import { UserRepository } from "../../infrastructure/repositories/UserRepository";
-import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse";
+import { PublicUser, UserId } from "../../domain/entities/User.js";
+import { UserRepository } from "../../infrastructure/repositories/UserRepository.js";
+import { ApiResult, errorResponse, successResponse } from "../../interfaces/responses/ApiResponse.js";
 
 export class GetProfileUseCase {
   private userRepo = new UserRepository();

@@ -2,8 +2,8 @@
 import {
   CensoRepository,
   CrearCensoInput,
-} from "../../infrastructure/repositories/CensoRepository";
-import { UserId } from "../../domain/entities/User";
+} from "../../infrastructure/repositories/CensoRepository.js";
+import { UserId } from "../../domain/entities/User.js";
 
 export class CreateCensoUseCase {
   private readonly censoRepository = new CensoRepository();
