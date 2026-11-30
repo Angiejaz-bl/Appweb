@@ -3,9 +3,16 @@ import { AuthController } from "../controllers/AuthController.js";
 import { authenticateToken } from "../middlewares/auth.middleware.js";
 import { authorizeRole } from "../middlewares/authorizeRole.js";
 import { profilePhotoUpload } from "../middlewares/profilePhoto.middleware.js";
+import { DemoAccessController } from "../controllers/DemoAccessController.js";
+import { demoAccessRateLimit } from "../middlewares/demoAccessRateLimit.middleware.js";
 
 const router = Router();
 const controller = new AuthController();
+const demoAccessController = new DemoAccessController();
+
+router.post("/demo/session", demoAccessRateLimit, (req, res) =>
+  demoAccessController.exchangeCode(req, res)
+);
 
 router.post("/login", (req, res) => controller.login(req, res));
 

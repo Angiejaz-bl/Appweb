@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import type { SignOptions } from "jsonwebtoken";
 import { config } from "../../infrastructure/config/config.js";
 import { PublicUser, User } from "../entities/User.js";
 
@@ -9,7 +10,8 @@ export class AuthService {
   }
 
   generateToken(
-    user: Pick<User, "id" | "correo" | "usuario" | "rol">
+    user: Pick<User, "id" | "correo" | "usuario" | "rol">,
+    expiresIn: SignOptions["expiresIn"] = config.jwt.expires,
   ): string {
     return jwt.sign(
       {
@@ -20,7 +22,7 @@ export class AuthService {
       },
       config.jwt.secret,
       {
-        expiresIn: config.jwt.expires,
+        expiresIn,
       }
     );
   }

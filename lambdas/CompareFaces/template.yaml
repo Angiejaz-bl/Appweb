@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Private CompareFaces Function URL for FaceVerify
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 25
+    MemorySize: 512
+
+Resources:
+  CompareFacesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: index.handler
+      FunctionUrlConfig:
+        AuthType: AWS_IAM
+      Environment:
+        Variables:
+          AWS_REGION: us-east-1
+          DEFAULT_SIMILARITY_THRESHOLD: '90'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: rekognition:CompareFaces
+              Resource: '*'
+      PackageType: Zip
+
+Outputs:
+  CompareFacesFunctionUrl:
+    Description: AWS_IAM protected Function URL; invoke from the backend only
+    Value: !GetAtt CompareFacesFunctionUrl.FunctionUrl
