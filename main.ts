@@ -10,23 +10,33 @@ import { config } from "./src/infrastructure/config/config.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.CORS_ORIGINS ?? "http://localhost:4200,http://localhost:8100,http://localhost,capacitor://localhost,ionic://localhost")
+const defaultAllowedOrigins = "http://localhost:4200,http://localhost:8100,http://localhost,capacitor://localhost,ionic://localhost"
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const configuredOrigins = process.env.CORS_ORIGINS;
+const allowedOrigins = new Set(
+  (configuredOrigins === undefined ? defaultAllowedOrigins : configuredOrigins.split(","))
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
+allowedOrigins.add("https://localhost");
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigins.has(origin)) {
+    return res.status(403).json({ success: false, message: "Origen no permitido por CORS" });
+  }
+  return next();
+});
+
 app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-      return;
-    }
-    callback(new Error("Origen no permitido por CORS"));
-  },
+  origin: (origin, callback) => callback(null, !origin || allowedOrigins.has(origin)),
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
+  optionsSuccessStatus: 204,
 }));
-
 app.use(express.json());
 
 app.use("/api", authRoutes);
